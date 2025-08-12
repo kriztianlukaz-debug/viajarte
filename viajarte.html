@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Viajarte - Viajes grupales</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #FFF2E6;
+      color: #5A3E36;
+      padding: 15px;
+    }
+    h1 {
+      color: #E25822;
+      text-align: center;
+    }
+    .trip {
+      background: #FFD580;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(226, 88, 34, 0.3);
+    }
+    .trip img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(160, 82, 45, 0.3);
+    }
+    h2 {
+      color: #A0522D;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+    p {
+      font-weight: 600;
+    }
+    form {
+      background: #FFD580;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(226, 88, 34, 0.3);
+      max-width: 450px;
+      margin: 30px auto 0;
+      color: #5A3E36;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #A0522D;
+      font-size: 16px;
+      color: #5A3E36;
+      background: #FFF2E6;
+    }
+    button {
+      margin-top: 20px;
+      background: #E25822;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+    button:hover {
+      background: #A03B14;
+    }
+    #msgSuccess {
+      color: #228B22;
+      margin-top: 15px;
+      display: none;
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Viajarte - Viajes grupales</h1>
+
+  <div class="trip">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=800&auto=format&fit=crop" alt="Cordillera Blanca">
+    <h2>Caminata a la Cordillera Blanca (Perú)</h2>
+    <p>8 días · Desde 749€</p>
+  </div>
+
+  <div class="trip">
+    <img src="https://images.unsplash.com/photo-1505765059622-3d7b8e46aaf4?q=80&w=800&auto=format&fit=crop" alt="Lisboa">
+    <h2>Ruta cultural por Lisboa</h2>
+    <p>3 días · Desde 399€</p>
+  </div>
+
+  <div class="trip">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop" alt="Caribe">
+    <h2>Mochilero Caribe</h2>
+    <p>7 días · Desde 499€</p>
+  </div>
+
+  <h2>Contacto</h2>
+  <form id="contactForm">
+    <label for="name">Nombre:</label>
+    <input type="text" id="name" required>
+
+    <label for="message">Mensaje:</label>
+    <textarea id="message" rows="4" required></textarea>
+
+    <button type="submit">Enviar</button>
+    <p id="msgSuccess">¡Mensaje enviado! Te responderemos pronto.</p>
+  </form>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const msgSuccess = document.getElementById('msgSuccess');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      msgSuccess.style.display = 'block';
+      form.reset();
+      setTimeout(() => {
+        msgSuccess.style.display = 'none';
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
